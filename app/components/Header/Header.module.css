@@ -1,0 +1,27 @@
+.header {
+  gap: 10px;
+  padding: 24px 48px;
+  background: #fa811a;
+  border-radius: 0 0 48px 48px;
+  color: #fff;
+  font-family: var(--font-inter), sans-serif;
+  text-align: center;
+}
+
+.logo {
+  display: block;
+  margin-inline: auto;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.title {
+  width: 100%;
+  margin: 0;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
