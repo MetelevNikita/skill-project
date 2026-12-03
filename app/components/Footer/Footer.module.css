@@ -1,0 +1,23 @@
+.footer {
+  padding-block: 24px;
+  color: #72727f;
+  font-family: var(--font-inter, var(--bs-body-font-family));
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.tagline {
+  color: #6653a4;
+}
+
+@media (max-height: 1040px) {
+  .footer {
+    padding-block: 12px;
+  }
+}
+
+@media (max-height: 820px) {
+  .footer {
+    padding-block: 4px;
+  }
+}

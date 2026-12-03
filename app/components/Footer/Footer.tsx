@@ -1,25 +1,11 @@
-import { FC } from 'react'
+import { Col, Row } from 'react-bootstrap'
+import styles from './Footer.module.css'
 
-//
-
-import { Row, Col } from 'react-bootstrap'
-
-
-interface FooterProps {
-
-}
-
-const Footer: FC = () => {
+export default function Footer() {
   return (
-    <Row>
-
-      <Col></Col>
-
-
-      <Col></Col>
-
+    <Row as="footer" className={`${styles.footer} mt-auto g-0 text-center text-sm-start justify-content-between`}>
+      <Col xs={12} sm="auto">© 2026 Уфанет · Тренинговый центр</Col>
+      <Col xs={12} sm="auto" className={`${styles.tagline} fw-medium`}>Друзья всегда с тобой</Col>
     </Row>
   )
 }
-
-export default Footer

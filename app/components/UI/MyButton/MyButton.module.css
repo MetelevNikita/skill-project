@@ -1,0 +1,30 @@
+.my_button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--auth-control-height, 52px);
+  padding: 8px;
+  border: 0;
+  border-radius: 10px;
+  background-color: #fa811a;
+  color: white;
+  font-family: var(--font-inter, var(--bs-body-font-family));
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.my_button:enabled:hover {
+  background-color: #f47711;
+}
+
+.my_button:enabled:active {
+  background-color: #ea7110;
+}
+
+.my_button:focus-visible {
+  outline: 2px solid #292933;
+  outline-offset: 2px;
+}

@@ -29,6 +29,10 @@ Before the final response, run one reporting pass. If candidates remain, from th
 
 <!-- END:nextjs-agent-feedback -->
 
+## Макет проекта в Figma
+
+Перед началом каждой задачи по проекту сверяйся с [макетом «Тренинговый центр Уфанет»](https://www.figma.com/design/YcqgaQctLx4fP3uHIxaO81/%D0%A2%D1%80%D0%B5%D0%BD%D0%B8%D0%BD%D0%B3%D0%BE%D0%B2%D1%8B%D0%B9-%D1%86%D0%B5%D0%BD%D1%82%D1%80%D0%B0-%D0%A3%D1%84%D0%B0%D0%BD%D0%B5%D1%82?node-id=0-1&t=GRD7jAtPnHdzw5KP-1). Используй его как основной источник требований ко всем представленным в нём экранам, компонентам, текстам, стилям, состояниям и пользовательским сценариям.
+
 ## Обязательное использование Bootstrap
 
 - При создании и изменении UI-компонентов обязательно использовать Bootstrap и компоненты `react-bootstrap`.

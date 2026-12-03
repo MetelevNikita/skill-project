@@ -1,0 +1,70 @@
+.input_container {
+  display: grid;
+  gap: var(--auth-field-label-gap, 8px);
+  color: #292933;
+  font-family: var(--font-inter, var(--bs-body-font-family));
+  line-height: 1.45;
+}
+
+.input_title {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.input_wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--auth-control-height, 50px);
+  padding-inline: var(--auth-input-padding, 14px);
+  background-color: #fff;
+  border: 1px solid #e1e1e8;
+  border-radius: 9px;
+}
+
+.input_wrapper:focus-within {
+  border-color: #fa811a;
+}
+
+.input_wrapper:has(> input[aria-invalid="true"]) {
+  border-color: #dc3545;
+}
+
+.input_error {
+  color: #dc3545;
+  font-size: 0.8125rem;
+}
+
+.input_wrapper > input {
+  align-self: stretch;
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  font-size: var(--auth-input-font-size, 0.9375rem);
+  background: transparent;
+  border: 0;
+  outline: 0;
+}
+
+.input_wrapper > input::placeholder {
+  color: #72727f;
+  opacity: 1;
+}
+
+.input_btn_visible {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  min-height: 24px;
+  color: #6653a4;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: capitalize;
+  cursor: pointer;
+}
+
+.input_btn_visible:hover {
+  color: #4f3c8b;
+}

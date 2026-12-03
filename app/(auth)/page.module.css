@@ -1,0 +1,137 @@
+.container {
+  padding-block: 8px var(--auth-section-gap, 24px);
+  margin-block-start: var(--auth-section-gap, 24px);
+}
+
+.form {
+  max-width: 456px;
+  gap: var(--auth-section-gap, 24px);
+  color: #292933;
+  font-family: var(--font-inter, var(--bs-body-font-family));
+  line-height: 1.45;
+}
+
+.intro {
+  display: grid;
+  gap: 10px;
+}
+
+.eyebrow {
+  color: #6653a4;
+  font-size: 0.75rem;
+}
+
+.title {
+  font-size: clamp(1.75rem, 5vw, 2.125rem);
+  line-height: inherit;
+}
+
+.description {
+  color: #72727f;
+  font-size: 0.9375rem;
+}
+
+.fields {
+  row-gap: 18px;
+}
+
+.help {
+  color: #72727f;
+  font-size: 0.8125rem;
+}
+
+.recovery:global(.btn) {
+  --bs-btn-disabled-color: #6653a4;
+  --bs-btn-disabled-opacity: 1;
+  --bs-btn-font-size: 0.8125rem;
+  --bs-btn-font-weight: 500;
+  --bs-btn-line-height: 1.45;
+  --bs-btn-border-width: 0;
+}
+
+.actions {
+  row-gap: 12px;
+}
+
+.action:global(.col) {
+  flex-basis: 100%;
+}
+
+.secondaryAction:global(.btn) {
+  --bs-btn-bg: #fff;
+  --bs-btn-color: #292933;
+  --bs-btn-border-color: #e1e1e8;
+  --bs-btn-hover-bg: #f3eff8;
+  --bs-btn-hover-color: #292933;
+  --bs-btn-hover-border-color: #6653a4;
+  --bs-btn-active-bg: #eae3f3;
+  --bs-btn-active-color: #292933;
+  --bs-btn-active-border-color: #6653a4;
+  --bs-btn-border-radius: 10px;
+  --bs-btn-font-size: 0.9375rem;
+  --bs-btn-line-height: 1.45;
+
+  min-height: var(--auth-control-height, 52px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 768px) and (max-height: 820px) {
+  .loginLayout:global(.row) {
+    display: grid;
+    max-width: 1040px;
+    margin-inline: auto;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    column-gap: 24px;
+  }
+}
+
+@media (max-height: 1040px), (max-width: 575.98px) {
+  .container {
+    padding-block-start: 0;
+  }
+
+  .intro {
+    gap: 4px;
+  }
+
+  .title {
+    font-size: clamp(1.5rem, 4vw, 1.875rem);
+  }
+
+  .fields,
+  .actions {
+    row-gap: 10px;
+  }
+}
+
+@media (max-width: 767.98px) and (max-height: 820px) {
+  .actions {
+    column-gap: 8px;
+  }
+
+  .action:global(.col) {
+    flex-basis: 0;
+  }
+}
+
+@media (max-width: 359.98px) and (max-height: 820px) {
+  .intro {
+    gap: 2px;
+  }
+
+  .title {
+    font-size: 1.375rem;
+    line-height: 1.25;
+  }
+
+  .description {
+    font-size: 0.8125rem;
+  }
+
+  .fields {
+    row-gap: 6px;
+  }
+}
