@@ -1,9 +1,12 @@
 import { NextResponse, NextRequest } from "next/server";
 import { logger } from "../../logger/logger";
 
+//
+
 import { webhookCallback } from "grammy";
 import { startBot } from "@/app/module/telegram/telegramBot";
 
+//
 export const POST = async (req: NextRequest) => {
   try {
     const secretToken = process.env.TELEGRAM_WEBHOOK_SECRET;

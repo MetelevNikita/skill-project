@@ -16,22 +16,11 @@ import MyInput from '../../components/UI/MyInput/MyInput'
 
 import styles from '../page.module.css'
 
+//
+
+import { fieldAuthArrType } from '@/app/types/authType'
 
 
-type fieldArrType = {
-  id: number,
-  name: string,
-  title: string,
-  type: string
-  placeholder: string,
-  value: string,
-  onChange: (e: any) => any,
-
-  required: boolean,
-  minLength: number
-
-
-}
 
 
 
@@ -40,7 +29,7 @@ const RegistrationPage: FC = () => {
   const router = useRouter()
 
 
-  const [registration, setRegistration] = useState<Record<string, any>>({
+  const [registration, setRegistration] = useState<Record<string, string>>({
     fio: '',
     email: '',
     login: '',
@@ -118,7 +107,7 @@ const registrationArr = [
     required: true,
     minLength: 8,
   },
-] as fieldArrType[]
+] as fieldAuthArrType[]
 
 
 
@@ -135,7 +124,28 @@ const registrationArr = [
               </p>
             </header>
 
-            <Row className={`${styles.fields} g-0`}>
+            <Row className={`${styles.fields} g-2`}>
+
+              
+              {
+                (registrationArr) && registrationArr.map((item: fieldAuthArrType, index: number): React.ReactNode => {
+                  return (
+                  <Col key={index}>
+                    <MyInput
+                      title={item.title}
+                      name={item.name}
+                      type={item.type} as const
+                      placeholder={item.placeholder}
+                      value={item.value}
+                      onChange={item.onChange}
+                      required={true}
+                      minLength={0}/>
+                  </Col>
+                  )
+                })
+              }
+
+
             </Row>
 
             <Row className={`${styles.actions} g-0`}>
@@ -159,8 +169,8 @@ const registrationArr = [
             </Row>
 
             <p className={`mb-0`}>
-              Нажимая «Зарегистрироваться», вы соглашаетесь<br className="d-none d-sm-inline" />
-              с условиями обработки персональных данных.
+              Нажимая «Зарегистрироваться», вы <a target={'_blank'} href={'/docs/БИС Политика 2025.pdf'}>соглашаетесь</a><br className="d-none d-sm-inline" />
+              с условиями обработки  <a target={'_blank'} href={'/docs/БИС Политика 2025.pdf'}>персональных данных</a>.
             </p>
           </Col>
         </Row>

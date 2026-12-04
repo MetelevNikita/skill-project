@@ -53,7 +53,10 @@ export async function register(): Promise<void> {
       process.exit(1);
     }
 
-   // await telegramBot(`${webhookUrl}/api/webhook_telegram`);
+
+    console.log('webhookUrl', webhookUrl)
+
+    await telegramBot(`${webhookUrl}/api/webhook_telegram`);
 
     // yougile
     const login = process.env.YG_LOGIN as string
@@ -68,7 +71,7 @@ export async function register(): Promise<void> {
     }
 
      
-    // await getYouGileKey(login, password, companyName)
+    await getYouGileKey(login, password, companyName)
 
 
   }

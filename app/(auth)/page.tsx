@@ -14,6 +14,10 @@ import MyButton from '../components/UI/MyButton/MyButton'
 
 import styles from './page.module.css'
 
+//
+
+import { fieldAuthArrType } from '../types/authType'
+
 type AuthState = {
   login: string
   password: string
@@ -55,7 +59,7 @@ const AuthPage = () => {
       },
       minLength: 8
     },
-  ]
+  ] as fieldAuthArrType[]
 
 
   async function authHandler (event: SubmitEvent<HTMLFormElement>): Promise<void> {
@@ -118,7 +122,7 @@ const AuthPage = () => {
                       <MyInput
                         title={item.title}
                         name={item.name}
-                        type={item.type}
+                        type={item.type} as const
                         placeholder={item.placeholder}
                         value={item.value ?? ''}
                         onChange={item.onChange}

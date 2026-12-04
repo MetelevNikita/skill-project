@@ -44,3 +44,100 @@ Before the final response, run one reporting pass. If candidates remain, from th
 
 - В задачах по стилизации редактируй только файл стилей компонента, например `*.module.css`.
 - Сохраняй существующую разметку и используй уже подключённые классы. Меняй JSX, TSX, HTML и `className` только по прямой просьбе пользователя.
+
+## Стиль написания компонентов
+
+При создании компонентов придерживайся приведённых ниже примеров объявления, группировки импортов и отступов. Используй отступ в два пробела и сохраняй пустые строки между смысловыми блоками. Типы выноси в соответствующую папку `types`, например `app/types` для компонентов приложения.
+
+- Компоненты, типизированные через `FC`, всегда объявляй стрелочной функцией через `const` в стиле сниппета `rafce`: `const Component: FC<Props> = (props) => { ... }`. Для экспорта по умолчанию используй отдельную строку `export default Component`.
+
+### Структура компонента страницы
+
+```tsx
+// css
+
+import styles from './page.module.css'
+
+//
+
+import { Row, Col } from 'react-bootstrap'
+
+//
+
+
+const page = () => {
+  return (
+
+
+    <>
+
+      <Row>
+        <Col>
+          <div>PROFILE</div>
+        </Col>
+      </Row>
+
+
+    </>
+
+  )
+}
+
+export default page
+```
+
+### Объявление функций
+
+Именованные обработчики объявляй через `function`. Для асинхронных обработчиков указывай тип события и возвращаемый тип.
+
+```tsx
+  async function authHandler (event: SubmitEvent<HTMLFormElement>): Promise<void> {
+    try {
+
+      event.preventDefault()
+      const { login, password } = auth
+
+
+      await authenticate(login, password)
+
+    } catch (error: unknown) {
+      console.error(`Error auth user ${(error instanceof Error) ? error.message : error}`)
+      throw error
+    }
+  }
+```
+
+### Массивы объектов
+
+Описывай каждое поле объекта с новой строки. Короткие обработчики, относящиеся к одному полю, объявляй стрелочной функцией прямо в объекте.
+
+```tsx
+  const authArr = [
+    {
+      id: 1,
+      title: 'Логин',
+      name: 'login',
+      type: 'text' as const,
+      placeholder: 'Введите ваш логин',
+      value: auth.login,
+      onChange: (e: ChangeEvent<HTMLInputElement>) => {
+        const login = e.currentTarget.value
+        setAuth(prev => ({ ...prev, login }))
+      },
+      minLength: 0
+    },
+    {
+      id: 2,
+      title: 'Пароль',
+      name: "password",
+      type: 'password' as const,
+      placeholder: 'Введите пароль',
+      value: auth.password,
+      onChange: (e: ChangeEvent<HTMLInputElement>) => {
+        const password = e.currentTarget.value
+        setAuth(prev => ({ ...prev, password }))
+      },
+      minLength: 8
+    },
+  ] as fieldAuthArrType[]
+```

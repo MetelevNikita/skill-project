@@ -15,6 +15,7 @@ import type { MouseEventHandler } from 'react';
 
 interface MyButtonInterface {
   title: string,
+  value?: string
   type: "submit" | "button" | "reset",
   onClick?: MouseEventHandler<HTMLButtonElement>,
 
@@ -22,7 +23,7 @@ interface MyButtonInterface {
 
 
 
-const MyButton: FC<MyButtonInterface> = ({ title, onClick, type }) => {
+const MyButton: FC<MyButtonInterface> = ({ title, value, onClick, type }) => {
 
 
   return (
@@ -33,7 +34,12 @@ const MyButton: FC<MyButtonInterface> = ({ title, onClick, type }) => {
           opacity: 0.8
         }
       }
-      whileTap={{scale: 1.10}}
+      whileTap={
+        {
+          scale: 1.10
+        }
+      }
+      value={value}
       className={styles.my_button}
       type={type}
       onClick={onClick}

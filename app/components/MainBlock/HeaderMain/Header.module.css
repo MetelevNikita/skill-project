@@ -1,0 +1,164 @@
+.header {
+  width: 100%;
+  max-width: 1280px;
+  column-gap: clamp(12px, 3vw, 40px);
+  background-color: #fff;
+  color: white;
+  font-family: var(--font-inter, var(--bs-body-font-family));
+  line-height: 1.45;
+}
+
+.brand {
+  width: 222px;
+  min-height: 104px;
+  padding: 20px 29px;
+  border-radius: 0 0 24px 24px;
+  background-color: #fa811a;
+}
+
+.service {
+  gap: 2px;
+}
+
+.title {
+  color: #70707e;
+  font-size: 1.125rem;
+}
+
+.subtitle {
+  color: #70707e;
+  font-size: 0.75rem;
+}
+
+.menu {
+  gap: 12px;
+}
+
+.menuItem > button {
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 9px;
+  background-color: transparent;
+  color: #000;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.menuItem:last-child > button {
+  padding-inline: 0;
+}
+
+.menuItem > button:enabled:hover {
+  background-color: transparent;
+}
+
+.menuItem[aria-current='page'] > button {
+  padding-inline: 22px;
+  background-color: #fa811a;
+  color: #fff;
+  font-weight: 600;
+}
+
+.menuItem[aria-current='page'] > button:enabled:hover {
+  background-color: #f47711;
+}
+
+@media (max-width: 991.98px) {
+  .header {
+    row-gap: 12px;
+  }
+
+  .brand {
+    width: clamp(110px, 30vw, 164px);
+    min-height: 72px;
+    padding: 12px;
+  }
+
+  .menu {
+    gap: 6px;
+  }
+}
+
+@media (max-height: 720px), (max-width: 991.98px) and (max-height: 1050px) {
+  .header {
+    column-gap: 12px;
+    row-gap: 4px;
+  }
+
+  .brand {
+    width: 104px;
+    min-height: 46px;
+    padding: 6px 10px;
+    border-radius: 0 0 12px 12px;
+  }
+
+  .title {
+    font-size: 1rem;
+  }
+
+  .menuItem > button {
+    min-height: 38px;
+    padding: 4px 6px;
+    font-size: 0.8125rem;
+    line-height: 1.2;
+  }
+
+  .menuItem[aria-current='page'] > button {
+    padding-inline: 8px;
+  }
+}
+
+@media (max-width: 767.98px) and (max-height: 1050px) {
+  .menu {
+    flex-wrap: nowrap;
+  }
+
+  .menuItem:global(.col-auto) {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
+@media (min-width: 640px) and (max-height: 600px) {
+  .header > nav {
+    width: auto;
+  }
+}
+
+@media (max-width: 639.98px) and (max-height: 650px) {
+  .brand {
+    width: 88px;
+    min-height: 38px;
+    padding: 5px 8px;
+  }
+
+  .menuItem > button {
+    min-height: 34px;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 767.98px) and (max-height: 450px) {
+  .header {
+    flex-wrap: nowrap;
+    column-gap: 8px;
+  }
+
+  .header > nav {
+    width: 58%;
+  }
+
+  .brand {
+    width: 84px;
+    min-height: 38px;
+    padding: 5px 8px;
+  }
+
+  .title {
+    font-size: 0.875rem;
+  }
+
+  .menuItem > button {
+    min-height: 34px;
+    font-size: 0.75rem;
+  }
+}

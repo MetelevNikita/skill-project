@@ -16,8 +16,9 @@
   }
 }
 
-@media (max-height: 820px) {
+@media (max-height: 900px) {
   .footer {
     padding-block: 4px;
+    font-size: 0.6875rem;
   }
 }

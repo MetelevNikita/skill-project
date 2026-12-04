@@ -1,5 +1,6 @@
 .input_container {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--auth-field-label-gap, 8px);
   color: #292933;
   font-family: var(--font-inter, var(--bs-body-font-family));
@@ -7,7 +8,7 @@
 }
 
 .input_title {
-  font-size: 0.875rem;
+  font-size: var(--auth-label-font-size, 0.875rem);
   font-weight: 500;
 }
 
