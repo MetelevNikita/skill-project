@@ -2,52 +2,56 @@
 
 
 import { logger } from "@/app/logger/logger";
-import { youGilePOST } from "./youGileInstance/youGilePOST";
+import { isRecord } from "@/app/lib/isRecord";
+import { YouGilePOST } from "./youGileInstance/YouGilePOST";
 
-
-type Keys = {
-  key: string,
-  timestamp: string
-  companyId: string
+// Извлекает строковый ключ из ответа YouGile.
+function readYouGileKey (value: unknown): string {
+  if (!isRecord(value) || typeof value.key !== 'string') {
+    throw new Error('Invalid YouGile key response')
+  }
+  return value.key
 }
 
-
-type Companys = {
-  id: string,
-  name: string,
-  isAdmin: boolean
-}
-
-
-
+// Находит компанию и получает или создаёт её ключ API.
 export async function getYouGileKey (login: string, password: string, companyName: string): Promise<string> {
 
-  const company = await youGilePOST('auth/companies', {login, password}) as {paging: Record<string, number | boolean>, content: Companys[]}
-  const currentCompany = company.content.find((item: {name: string}) => item.name == companyName)
+  const company = await YouGilePOST('auth/companies', {login, password})
+  if (!isRecord(company) || !Array.isArray(company.content)) {
+    throw new Error('Invalid YouGile companies response')
+  }
+
+  const currentCompany = company.content.find((item: unknown): item is { id: string } =>
+    isRecord(item) && typeof item.id === 'string' && item.name === companyName
+  )
 
   if (!currentCompany) {
     logger('error', `not find correct company`)
     throw new Error(`not find correct company`)
   }
 
-  const keys = await youGilePOST('auth/keys/get', {login, password, companyId: currentCompany.id}) as Keys[]
+  const keys = await YouGilePOST('auth/keys/get', {login, password, companyId: currentCompany.id})
+  if (!Array.isArray(keys)) {
+    throw new Error('Invalid YouGile keys response')
+  }
 
 
   if (keys.length < 1) {
     logger('info', `Key is empty, create new key from project`)
-    const newKey = await youGilePOST('auth/keys', {
+    const newKey = readYouGileKey(await YouGilePOST('auth/keys', {
       login,
       password,
       companyId: currentCompany.id
-    })
+    }))
 
 
-    process.env.YG_KEY = newKey.key
-    return newKey.key
+    process.env.YG_KEY = newKey
+    return newKey
   } else {
-    logger('info', `key is done ${keys[0].key}`)
-    process.env.YG_KEY = keys[0].key
-    return keys[0].key
+    const key = readYouGileKey(keys[0])
+    logger('info', 'YouGile key is available')
+    process.env.YG_KEY = key
+    return key
   }
 
   

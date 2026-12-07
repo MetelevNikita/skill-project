@@ -22,8 +22,8 @@
 }
 
 .form_block {
-  max-height: min(60dvh, 640px);
-  overflow-y: auto;
+  --auth-label-font-size: 0.721875rem;
+
   padding: 16px;
   border-radius: 12px;
   background: #fff;

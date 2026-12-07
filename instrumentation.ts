@@ -5,6 +5,7 @@ import { logger } from "./app/logger/logger";
 //
 
 import { getYouGileKey } from "./app/module/yougile/authYouGile";
+import { startYouGileWebhook } from "./app/module/yougile/youGileWebhook";
 
 
 //
@@ -40,6 +41,14 @@ import { getYouGileKey } from "./app/module/yougile/authYouGile";
     throw error
   }
 }
+
+
+
+
+
+
+
+
 export async function register(): Promise<void> {
   if (process.env.NEXT_RUNTIME === "nodejs") {
     console.log("start with nodejs");
@@ -53,8 +62,6 @@ export async function register(): Promise<void> {
       process.exit(1);
     }
 
-
-    console.log('webhookUrl', webhookUrl)
 
     await telegramBot(`${webhookUrl}/api/webhook_telegram`);
 
@@ -72,7 +79,7 @@ export async function register(): Promise<void> {
 
      
     await getYouGileKey(login, password, companyName)
-
+    await startYouGileWebhook()
 
   }
 

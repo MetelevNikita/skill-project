@@ -1,13 +1,15 @@
+import type { ChangeEventHandler } from 'react'
+
 export type fieldAuthArrType = {
   id: number,
   name: string,
   title: string,
-  type: string
+  type: 'text' | 'password' | 'email'
   placeholder: string,
   value: string,
-  onChange: (e: any) => any,
+  onChange: ChangeEventHandler<HTMLInputElement>,
 
-  required: boolean,
+  required?: boolean,
   minLength: number
 
 

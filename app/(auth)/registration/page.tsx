@@ -107,7 +107,7 @@ const registrationArr = [
     required: true,
     minLength: 8,
   },
-] as fieldAuthArrType[]
+] satisfies fieldAuthArrType[]
 
 
 
@@ -134,7 +134,7 @@ const registrationArr = [
                     <MyInput
                       title={item.title}
                       name={item.name}
-                      type={item.type} as const
+                      type={item.type}
                       placeholder={item.placeholder}
                       value={item.value}
                       onChange={item.onChange}

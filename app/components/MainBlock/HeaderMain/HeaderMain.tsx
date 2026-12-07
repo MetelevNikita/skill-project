@@ -16,8 +16,6 @@ const menuItems = [
 
 const HeaderMain = () => {
 
-  console.log('HEADER MAIN!!!!')
-
   const pathname = usePathname()
   const router = useRouter()
 
@@ -73,8 +71,8 @@ const HeaderMain = () => {
                   title={label}
                   type="button"
                   value={value}
-                  onClick={(e: any) => {
-                    console.log(e.target.value)
+                  onClick={(e) => {
+                    console.log(e.currentTarget.value)
                     router.push(path)
                   }}
                 />

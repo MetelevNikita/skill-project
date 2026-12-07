@@ -1,6 +1,6 @@
 'use client'
 
-import React, { FC, useState } from 'react'
+import React, { useState, type SubmitEvent } from 'react'
 
 // css
 
@@ -17,31 +17,13 @@ import TaskQrCode from '@/app/components/UI/TaskQrCode/TaskQrCode'
 // types
 
 
-import { fieldMainArrType } from '@/app/types/mainTypes'
+import type { CourseField, CourseForm, fieldMainArrType } from '@/app/types/mainTypes'
 import MyInput from '@/app/components/UI/MyInput/MyInput';
 import MyButton from '@/app/components/UI/MyButton/MyButton';
 
-type courseType = {
-    fio: string,
-    telegramId: string,
-    department: string,
-    company: string,
-    courseName: string,
-    courseGoal: string,
-    employeesCount: string,
-    frequency: string,
-    employeesCategory: string,
-    duration: string,
-    economicEffect: string,
-    curator: string,
-    desiredDeadline: string
-
-}
-
-
 const Page = () => {
 
-  const [course, setCourse] = useState<courseType | any>({
+  const [course, setCourse] = useState<CourseForm>({
     fio: '',
     telegramId: '',
     department: '',
@@ -60,21 +42,24 @@ const Page = () => {
 
 
 
-  async function onSubmitHandler (e: any): Promise<void> {
+  // Собирает подписи и значения полей для отправки заявки.
+  async function onSubmitHandler (e: SubmitEvent<HTMLFormElement>): Promise<void> {
     try {
       
       e.preventDefault()
       console.log('data is done')
       console.log(course)
 
-      
+      const body = Object.fromEntries<CourseField>(courseArr.map(({ name, title }) => [
+        name, { label: title, value: course[name] }
+      ]))
 
       const response = await fetch('/api/task', {
         method: 'POST',
         headers: {
           'Content-type': 'aplication/json'
         },
-        body: JSON.stringify(course)
+        body: JSON.stringify(body)
       })
 
 
@@ -83,7 +68,7 @@ const Page = () => {
         throw new Error(`Error API server ${response.status} - ${response.statusText}`)
       }
 
-      const data = await response.json()
+      const data: unknown = await response.json()
       console.log('DATA FROM MAIN ', data)
 
 
@@ -247,7 +232,7 @@ const courseArr = [
     required: true,
     minLength: 2,
   },
-] as fieldMainArrType[]
+] satisfies fieldMainArrType[]
  
 
   return (
@@ -280,9 +265,10 @@ const courseArr = [
                     name={item.name}
                     type={item.type}
                     placeholder={item.placeholder}
-                    value={course[item.name].value as string ?? ''}
+                    value={course[item.name]}
                     onChange={(e) => {
-                      setCourse({...course, [item.name]: {label: item.title, value: e.target.value}})
+                      const value = e.currentTarget.value
+                      setCourse(prev => ({ ...prev, [item.name]: value }))
                     }}                 
                   />
                   </Col>

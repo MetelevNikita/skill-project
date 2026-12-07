@@ -1,5 +1,6 @@
 import { logger } from "@/app/logger/logger";
 import { InlineKeyboard } from "grammy";
+import type { CourseField } from "@/app/types/mainTypes";
 
 //
 
@@ -8,7 +9,7 @@ const bot = globalThis.telegramBot
 //
 
 
-import { buildCourseMessage } from "./messageInstance";
+import { buildCourseMessageTG } from "./../../lib/messageInstance";
 
 
 const answersKeyboard = new InlineKeyboard()
@@ -17,7 +18,7 @@ const answersKeyboard = new InlineKeyboard()
 
 // 
 
-export async function telegramSendMessage (tgId: string, body: Record<string, {label: string, value: string}>): Promise<void> {
+export async function telegramSendMessage (tgId: string, body: Record<string, CourseField>): Promise<void> {
 
 
 
@@ -57,7 +58,7 @@ export async function telegramSendMessage (tgId: string, body: Record<string, {l
       await bot.api.editMessageText(
         tgId,
         messageId,
-        buildCourseMessage(body),
+        buildCourseMessageTG(body),
         {
         parse_mode: 'HTML',
           reply_markup: answersKeyboard

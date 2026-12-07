@@ -9,7 +9,7 @@ import styles from './MyInput.module.css'
 interface MyInputProps {
   title?: string
   name: string
-  type: 'text' | 'password' | 'date' | 'email'
+  type: 'text' | 'password' | 'date' | 'email' | 'number' | 'textarea'
   value: string
   onChange: ChangeEventHandler<HTMLInputElement>
   placeholder: string

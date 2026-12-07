@@ -59,7 +59,7 @@ const AuthPage = () => {
       },
       minLength: 8
     },
-  ] as fieldAuthArrType[]
+  ] satisfies fieldAuthArrType[]
 
 
   async function authHandler (event: SubmitEvent<HTMLFormElement>): Promise<void> {
@@ -122,7 +122,7 @@ const AuthPage = () => {
                       <MyInput
                         title={item.title}
                         name={item.name}
-                        type={item.type} as const
+                        type={item.type}
                         placeholder={item.placeholder}
                         value={item.value ?? ''}
                         onChange={item.onChange}

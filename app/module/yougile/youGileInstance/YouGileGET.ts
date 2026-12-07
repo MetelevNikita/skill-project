@@ -1,6 +1,7 @@
 import { logger } from "@/app/logger/logger"
 
-export async function YouGileGet (endpoint: string, id?: string): Promise<void> {
+// Получает JSON из YouGile для проверки в месте вызова.
+export async function YouGileGET (endpoint: string, key: string, id?: string): Promise<unknown> {
   
   try {
 
@@ -15,7 +16,8 @@ export async function YouGileGet (endpoint: string, id?: string): Promise<void> 
     const responce = await fetch((id) ? `${url}/${endpoint}/${id}` : `${url}/${endpoint}`, {
       method: 'GET',
       headers: {
-        'Content-type': 'application/json'
+        'Content-type': 'application/json',
+        'Authorization': `Bearer ${key}`
       }
     })
 
@@ -26,7 +28,7 @@ export async function YouGileGet (endpoint: string, id?: string): Promise<void> 
     }
 
 
-    const data = await responce.json()
+    const data: unknown = await responce.json()
     return data
     
    

@@ -1,4 +1,4 @@
-
+import type { CourseField } from "@/app/types/mainTypes";
 function escapeHtml(text: string): string {
   return text
     .replace(/&/g, "&amp;")
@@ -6,7 +6,7 @@ function escapeHtml(text: string): string {
     .replace(/>/g, "&gt;");
 }
 
-export function buildCourseMessageTG(body: Record<string, {label: string, value: string}>): string {
+export function buildCourseMessageTG(body: Record<string, CourseField>): string {
   const lines: string[] = ["<b>Заявка на создание курса</b>", ""];
 
   for (const { label, value } of Object.values(body)) {
@@ -20,7 +20,7 @@ export function buildCourseMessageTG(body: Record<string, {label: string, value:
 }
 
 
-export function buildCourseMessageYG (body: Record<string, {label: string, value: string}>): string {
+export function buildCourseMessageYG (body: Record<string, CourseField>): string {
   
 
   const lines: string[] = [`<b>Заявка на создание курса</b>`, `""`]
