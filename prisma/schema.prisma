@@ -1,0 +1,62 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "./generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+
+
+model User {
+  id Int @id @default(autoincrement())
+  fio String
+  email String @unique
+  telegramId String
+  password String
+  courses Courses[]
+  confirmed Boolean @default(false)
+  createAt DateTime @default(now())
+  updateAt DateTime @default(now())
+
+}
+
+
+
+model Courses {
+  id Int @id @default(autoincrement())
+  department String?
+  company    String?
+  courseName     String
+  courseGoal     String?  @db.Text
+  duration       String?
+  frequency      String?
+  employeesCount Int?
+  employeesCategory String?
+  economicEffect  String?  @db.Text
+  curator         String?
+  desiredDeadline DateTime?
+  status RequestStatus @default(NEW)
+  authorId Int
+  author   User @relation(fields: [authorId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([authorId])
+  @@index([status])
+  @@index([company])
+}
+
+enum RequestStatus {
+  NEW
+  IN_REVIEW
+  APPROVED
+  REJECTED
+  DONE
+}
+

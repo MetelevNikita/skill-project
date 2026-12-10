@@ -1,21 +1,18 @@
 import type { Metadata } from "next";
-import { Inter } from 'next/font/google'
+import { Inter } from "next/font/google";
 import "./globals.css";
 
 // bootstrap
 
-import 'bootstrap/dist/css/bootstrap.min.css';
-import { Container, Row } from "react-bootstrap";
+import "bootstrap/dist/css/bootstrap.min.css";
+import { Container } from "react-bootstrap";
 
-// 
-
-
+//
 
 const inter = Inter({
-  subsets: ['latin', 'cyrillic'],
-  variable: '--font-inter',
-})
-
+  subsets: ["latin", "cyrillic"],
+  variable: "--font-inter",
+});
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -24,17 +21,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${inter.className} ${inter.variable}`}
-    >
-
-        <body className="min-h-full flex flex-col">
-            <Container>
-                {children}
-            </Container>
-        </body>
-
+    <html lang="en" className={`${inter.className} ${inter.variable}`}>
+      <body className="min-h-full flex flex-col">
+        <Container>{children}</Container>
+      </body>
     </html>
   );
 }
